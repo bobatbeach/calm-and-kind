@@ -1,5 +1,5 @@
 <p align="center"><img src="icon-512.png" width="140" alt="Calm & Kind icon"></p>
-
+Play https://bobatbeach.github.io/calm-and-kind/
 # Calm & Kind
 
 Gentle games about feelings and kindness for young kids, made for the iPad. Everything is read out loud, so no reading is needed. No ads, no accounts, and no internet needed after the first visit.
