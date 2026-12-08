@@ -1,22 +1,26 @@
 <!doctype html>
-<html lang="en"><head>
+<!-- Calm & Kind. Last updated: 2026-12-07 (also change GAME_UPDATED below) -->
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Calm &amp; Kind</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Calm & Kind">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#E6F0FA">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}*{box-sizing:border-box}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Calm &amp; Kind</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;height:100%}*{box-sizing:border-box}img{max-width:100%}[hidden]{display:none!important}a.icon{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}</style>
 <style>
 :root{
   /* Layout: one screen at a time; big touch targets; two corners — Calm (dusk blue) and Kind (sunset coral) */
   --sky:#E6F0FA; --sky2:#F6EEF7; --ink:#2C3352; --muted:#646B88; --card:#FFFFFF; --line:#D9DEEE;
   --calm:#5468CF; --calm-soft:#DEE4FB; --kind:#DE6A4F; --kind-soft:#FCE3DA; --star:#F4B21F; --glass:#B9C3E3; --wood:#C99A5B; --good:#2F9E6F;
-  --round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, sans-serif;
+  --round: 'Nunito', ui-rounded, "SF Pro Rounded", system-ui, -apple-system, sans-serif;
+  --display: 'Baloo 2', ui-rounded, 'Arial Rounded MT Bold', system-ui, sans-serif;
   color-scheme: light;
 }
 html,body{height:100%}
@@ -27,7 +31,7 @@ button:focus-visible{outline:4px solid var(--calm);outline-offset:3px}
 #app{height:100%;display:flex;flex-direction:column;box-sizing:border-box;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
 .bar{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-.bar h1{flex:1;margin:0;font-size:clamp(20px,3.4vw,30px);font-weight:800;text-align:center;letter-spacing:.2px;text-wrap:balance}
+.bar h1{flex:1;margin:0;font-family:var(--display);font-size:clamp(24px,3.8vw,34px);font-weight:800;line-height:1;text-align:center;letter-spacing:.2px;text-wrap:balance}
 .icon{width:56px;height:56px;border-radius:18px;border:0;background:var(--card);font-size:28px;box-shadow:0 3px 0 var(--line)}
 .icon[aria-pressed="false"]{opacity:.5}
 .stars{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:18px;height:56px;padding:0 14px;font-size:24px;box-shadow:0 3px 0 var(--line)}
@@ -41,7 +45,7 @@ button:focus-visible{outline:4px solid var(--calm);outline-offset:3px}
 .corner.calm{background:var(--calm-soft)} .corner.kind{background:var(--kind-soft)}
 .cHead{display:flex;align-items:center;gap:12px}
 .cHead .big{font-size:46px}
-.cHead h2{margin:0;font-size:28px} .cHead p{margin:2px 0 0;color:var(--muted);font-size:17px}
+.cHead h2{margin:0;font-family:var(--display);font-size:30px;line-height:1.05} .cHead p{margin:2px 0 0;color:var(--muted);font-size:17px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:minmax(130px,1fr);gap:12px;flex:1}
 .tile{border:0;border-radius:22px;background:var(--card);padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:18px;font-weight:700;min-height:130px;justify-content:center;box-shadow:0 5px 0 rgba(44,51,82,.12);transition:transform .12s}
 .tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(44,51,82,.12)}
@@ -154,7 +158,7 @@ button:focus-visible{outline:4px solid var(--calm);outline-offset:3px}
 </head><body>
 <div id="app">
   <header class="bar">
-    <button class="icon" id="homeBtn" aria-label="Home">🏠</button>
+    <button class="icon" id="homeBtn" aria-label="Calm and Kind home" style="visibility:hidden">🏠</button>
     <h1 id="ttl">Calm &amp; Kind</h1>
     <div class="stars" aria-label="Stars"><span>⭐</span><b id="sc">0</b></div>
     <button class="icon" id="voiceBtn" aria-label="Talking on or off" aria-pressed="true">🔊</button>
@@ -169,12 +173,14 @@ button:focus-visible{outline:4px solid var(--calm);outline-offset:3px}
 (function(){
 "use strict";
 // ---------- saved progress ----------
+var GAME_UPDATED = "2026-12-07";
 var S = {};
-try { S = JSON.parse(localStorage.getItem("calmkind-v1")) || {}; } catch(e) {}
+var KEY = "calm-and-kind.v1";
+try { S = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("calmkind-v1")) || {}; } catch(e) {}
 if (!S.stars) S.stars = {calm:0, kind:0};
 if (!S.thanks) S.thanks = [];
 if (S.voice === undefined) S.voice = true;
-function save(){ try { localStorage.setItem("calmkind-v1", JSON.stringify(S)); } catch(e) {} }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} }
 function today(){ var d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
 
 var $ = function(id){ return document.getElementById(id); };
@@ -222,6 +228,8 @@ function go(name){
   try { speechSynthesis.cancel(); } catch(e) {}
   screen.scrollTop = 0;
   (SCREENS[name] || SCREENS.home)();
+  var atHome = !SCREENS[name] || name === "home";
+  $("homeBtn").style.visibility = atHome ? "hidden" : "visible";
 }
 $("homeBtn").onclick = function(){ go("home"); };
 function title(t){ $("ttl").textContent = t; }
@@ -829,6 +837,7 @@ SCREENS.grown = function(){
       '<h2>Kind Corner</h2><p><b>Thank-You Jar</b> fills with up to 20 thank-yous per jar. When one fills, it gets a lid and goes on the shelf, and a new jar appears. Tap a jar on the shelf to hear what\'s inside. <b>Kind Choices</b> has three sets: family and friends, taking care of me (teeth, sleep, food), and being me (peer pressure, liking what you like). <b>Fair Shares</b> practices dividing evenly, evening things out when someone already has some, and deciding about leftovers. <b>Not Fair!</b> starts by saying her feelings are okay, then sorts choices three ways: fair, getting even (hurts others), and giving in (hurts herself). The big idea: the world isn\'t always fair, but she can be, without letting herself get hurt.</p>' +
       '<h2>Tips</h2><p>Play it together at first and repeat the words in real moments: "That\'s the big feeling talking," "How would Leia feel?", "That wasn\'t fair. What could you do?" Progress saves on this device only.</p>' +
       '<div class="row"><button id="rs">Reset stars</button><button id="rt">Empty all thank-you jars</button></div><p id="rmsg2" class="sub" style="text-align:left"></p>' +
+      '<p class="sub" style="text-align:left;font-size:15px">Calm &amp; Kind, updated ' + new Date(GAME_UPDATED + "T12:00:00").toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"}) + '.</p>' +
     '</div>';
   var armed = {};
   function confirmTap(id, label, fn){
@@ -842,10 +851,12 @@ SCREENS.grown = function(){
 };
 
 go("home");
+
+// Save everything on the iPad for offline play.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
 })();
 </script>
 
-<script>
-if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
-</script>
 </body></html>
